@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Users::SessionsController < Devise::Passwordless::SessionsController
+  skip_before_action :authenticate_user!, only: %i[new create magic_link_sent]
+
   def new
     render inertia: {}
   end
