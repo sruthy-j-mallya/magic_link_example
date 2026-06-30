@@ -16,4 +16,16 @@ class Users::SessionsController < Devise::Passwordless::SessionsController
       super
     end
   end
+
+  def magic_link_sent
+    return redirect_to root_path if user_signed_in?
+
+    render inertia: { email: params[:email] }
+  end
+
+  protected
+
+  def after_magic_link_sent_path_for(resource_or_scope)
+    magic_link_sent_path(email: resource_or_scope.email)
+  end
 end
