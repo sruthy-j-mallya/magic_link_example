@@ -72,3 +72,5 @@ gem "vite_rails", "~> 3.11"
 gem "devise", "~> 5.0"
 
 gem "devise-passwordless", "~> 1.1"
+
+gem "letter_opener", "~> 1.10"
